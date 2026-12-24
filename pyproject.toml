@@ -1,0 +1,42 @@
+[project]
+name = "search-console-diagnostics-mcp"
+version = "0.1.0"
+description = "Read-only Google Search Console diagnostics MCP server: striking distance, page decay, CTR underperformers, query cannibalisation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "google-search-console", "seo", "model-context-protocol", "read-only", "diagnostics"]
+authors = [
+    { name = "Rob Spitz" }
+]
+maintainers = [
+    { name = "Rob Spitz" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+    "starlette>=1.10.0",
+    "uvicorn>=0.55.0",
+]
+
+[project.urls]
+Repository = "https://github.com/robspitz/search-console-diagnostics-mcp"
+
+[project.scripts]
+search-console-diagnostics-mcp = "gsc_diagnostics_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "gsc_diagnostics_mcp"
+module-root = "src"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

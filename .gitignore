@@ -1,0 +1,16 @@
+# Local deployment config - contains your app name and settings. Never commit it.
+fly.toml
+
+# Secrets and local environment (the example file is the one exception)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
